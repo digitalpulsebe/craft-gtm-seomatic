@@ -1,0 +1,63 @@
+{% import "_includes/forms" as forms %}
+
+<div class="pane">
+    <p>
+        <span class="icon info"></span>
+        This tool allows you to save these SEOmatic settings to all sites at once.
+    </p>
+</div>
+
+{# ── GTM ID + enabled ─────────────────────────────────────────────────────── #}
+
+<form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('gtm-seomatic/settings/save') }}
+
+    {{ forms.lightswitchField({
+        label: "Enable Google Tag Manager",
+        instructions: "When enabled, the GTM script will be injected on all sites.",
+        id: 'gtmEnabled',
+        name: 'gtmEnabled',
+        on: gtmEnabled,
+    }) }}
+
+    {{ forms.textField({
+        label: "GTM Container ID",
+        instructions: "Enter your Google Tag Manager container ID (e.g. GTM-XXXXXXX). This ID will be applied to all sites at once.",
+        id: 'googleTagManagerId',
+        name: 'googleTagManagerId',
+        value: googleTagManagerId,
+        placeholder: 'GTM-XXXXXXX',
+    }) }}
+
+    <div class="buttons">
+        <button type="submit" class="btn submit">{{ "Save" }}</button>
+    </div>
+</form>
+
+<hr>
+
+{# ── Sync SEOmatic settings from primary site ──────────────────────────────── #}
+
+<form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('gtm-seomatic/settings/sync') }}
+
+    {% set checkboxOptions = [] %}
+    {% for key, label in syncableSections %}
+        {% set checkboxOptions = checkboxOptions|merge([{ label: label, value: key }]) %}
+    {% endfor %}
+
+    {{ forms.checkboxSelectField({
+        label: "Sync SEOmatic settings",
+        instructions: "Select the sections to copy from the primary site (#{primarySiteName}) to all other sites. Existing values on other sites will be overwritten.",
+        id: 'sections',
+        name: 'sections',
+        options: checkboxOptions,
+        values: checkboxOptions|map(item => item.value),
+    }) }}
+
+    <div class="buttons">
+        <button type="submit" class="btn">{{ "Sync to all sites" }}</button>
+    </div>
+</form>

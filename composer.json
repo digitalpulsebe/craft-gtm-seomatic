@@ -1,0 +1,42 @@
+{
+  "name": "digitalpulsebe/craft-gtm-seomatic",
+  "description": "Configure Google Tag Manager across all sites in a multi-site Craft CMS install at once, and sync SEOmatic global settings from your primary site to all other sites.",
+  "type": "craft-plugin",
+  "keywords": ["craft", "craftcms", "google tag manager", "gtm", "seomatic", "multi-site"],
+  "license": "MIT",
+  "support": {
+    "docs": "https://github.com/digitalpulsebe/craft-gtm-seomatic/blob/master/README.md",
+    "issues": "https://github.com/digitalpulsebe/craft-gtm-seomatic/issues"
+  },
+  "authors": [
+    {
+      "name": "Digital Pulse",
+      "homepage": "https://www.digitalpulse.be/"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "craftcms/cms": "^5.0",
+    "nystudio107/craft-seomatic": "^5.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "digitalpulsebe\\gtmseomatic\\": "src/"
+    }
+  },
+  "extra": {
+    "handle": "gtm-seomatic",
+    "name": "SEOmatic GTM Sync",
+    "developer": "Digital Pulse",
+    "developerUrl": "https://www.digitalpulse.be/",
+    "documentationUrl": "https://github.com/digitalpulsebe/craft-gtm-seomatic/blob/main/README.md",
+    "changelogUrl": "https://github.com/digitalpulsebe/craft-gtm-seomatic/blob/main/CHANGELOG.md",
+    "class": "digitalpulsebe\\gtmseomatic\\GtmSeomatic"
+  },
+  "config": {
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true,
+      "craftcms/plugin-installer": true
+    }
+  }
+}
