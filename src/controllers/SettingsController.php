@@ -11,7 +11,7 @@ class SettingsController extends Controller
 {
     public function actionSave(): Response
     {
-        $this->requireAdmin();
+        $this->requireAdmin(false);
         $this->requirePostRequest();
 
         $request = Craft::$app->getRequest();
@@ -32,7 +32,7 @@ class SettingsController extends Controller
 
     public function actionSync(): Response
     {
-        $this->requireAdmin();
+        $this->requireAdmin(false);
         $this->requirePostRequest();
 
         $sections = Craft::$app->getRequest()->getBodyParam('sections', []);
